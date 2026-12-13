@@ -3,5 +3,5 @@
 // 플러스원 페이지의 키는 여기가 아니라 pages/내아이디/keys.js에 적습니다.
 const KEYS = {
   TMDB_KEY: "ebfbe54aced49b9756dcefc7cf7f4a57",
-  KOBIS_KEY: "",
+  KOBIS_KEY: "82a3350fccdeb6c3032c9488d791081b",
 };
