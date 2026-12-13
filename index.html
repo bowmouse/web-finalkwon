@@ -11,7 +11,7 @@
   <header id="site-header"></header>
 
   <main>
-    <h1>영화관</h1>
+    <h1>지금 상영 중</h1>
 
     <div class="toolbar">
       <input id="q" type="search" placeholder="영화 검색 후 Enter">
@@ -20,10 +20,9 @@
         <option value="title">제목순</option>
         <option value="year">연도순</option>
       </select>
-      <span>찜 <span id="likeCount">0</span>편</span>
+      <span><span id="count"></span> 찜 <span id="likeCount">0</span>편</span>
       <button id="clearLiked" type="button">찜 모두 지우기</button>
     </div>
-    <p><span id="count"></span></p>
 
     <section id="board" class="board"></section>
   </main>
