@@ -3,25 +3,51 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FREE CINEMA</title>
-  <link rel="stylesheet" href="../../common.css">
+  <title>랜덤 영화 추천</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header id="site-header"></header>
+  <header>
+    <h1>랜덤 영화 추천</h1>
+    <p>원하는 장르를 고르고 랜덤 돌리기를 누르면 영화 2편을 추천해 줍니다.</p>
+  </header>
 
   <main>
-    <h1>FREE CINEMA</h1>
-    <p class="sub-desc">TMBD내의 무료영화들을 장르별로 나열해줍니다.</p>
+    <div class="controls">
+      <div id="genreButtons" class="genre-tabs">
+        <button type="button" class="genre-btn active" data-genre="">전체</button>
+        <button type="button" class="genre-btn" data-genre="28">액션</button>
+        <button type="button" class="genre-btn" data-genre="12">모험</button>
+        <button type="button" class="genre-btn" data-genre="16">애니메이션</button>
+        <button type="button" class="genre-btn" data-genre="35">코미디</button>
+        <button type="button" class="genre-btn" data-genre="80">범죄</button>
+        <button type="button" class="genre-btn" data-genre="99">다큐멘터리</button>
+        <button type="button" class="genre-btn" data-genre="18">드라마</button>
+        <button type="button" class="genre-btn" data-genre="10751">가족</button>
+        <button type="button" class="genre-btn" data-genre="14">판타지</button>
+        <button type="button" class="genre-btn" data-genre="27">공포</button>
+        <button type="button" class="genre-btn" data-genre="9648">미스터리</button>
+        <button type="button" class="genre-btn" data-genre="10749">로맨스</button>
+        <button type="button" class="genre-btn" data-genre="878">SF</button>
+        <button type="button" class="genre-btn" data-genre="53">스릴러</button>
+        <button type="button" class="genre-btn" data-genre="10752">전쟁</button>
+      </div>
 
-    <section id="result" class="result-list"></section>
+      <button id="randomBtn" type="button">랜덤 돌리기</button>
+    </div>
+
+    <p id="status" class="status"></p>
+
+    <section id="pickList" class="pick-grid"></section>
+
+    <section id="storyBox" class="story-box hidden">
+      <h2 id="storyTitle"></h2>
+      <p id="storyMeta" class="story-meta"></p>
+      <p id="storyText" class="story-text"></p>
+    </section>
   </main>
 
-  <footer id="site-footer"></footer>
-
-  <script src="../../config.js"></script>
-  <script src="keys.js"></script>
-  <script src="../../common.js"></script>
+  <script src="key.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
