@@ -4,15 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>랜덤 영화 추천</title>
+  <link rel="stylesheet" href="../../common.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>랜덤 영화 추천</h1>
-    <p>원하는 장르를 고르고 랜덤 돌리기를 누르면 영화 2편을 추천해 줍니다.</p>
-  </header>
+  <header id="site-header"></header>
 
   <main>
+    <h1>랜덤 영화 추천</h1>
+    <p>원하는 장르를 고르고 랜덤 돌리기를 누르면 영화 2편을 추천해 줍니다.</p>
+
     <div class="controls">
       <div id="genreButtons" class="genre-tabs">
         <button type="button" class="genre-btn active" data-genre="">전체</button>
@@ -47,6 +48,11 @@
     </section>
   </main>
 
+  <footer id="site-footer"></footer>
+
+  <script src="../../config.js"></script>
+  <script src="keys.js"></script>
+  <script src="../../common.js"></script>
   <script src="key.js"></script>
   <script src="app.js"></script>
 </body>
