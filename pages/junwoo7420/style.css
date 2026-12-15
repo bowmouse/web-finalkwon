@@ -2,32 +2,9 @@
   box-sizing: border-box;
 }
 
-body {
-  margin: 0;
-  padding: 28px 20px;
-  font-family: system-ui, -apple-system, sans-serif;
-  background: #f8fafc;
-  color: #0f172a;
-}
-
-header,
-main {
-  max-width: 720px;
-  margin: 0 auto;
-}
-
-header {
-  text-align: center;
-  margin-bottom: 24px;
-}
-
-header h1 {
-  margin: 0 0 6px;
-}
-
-header p {
-  margin: 0;
-  color: #475569;
+.page-sub {
+  margin: 0 0 20px;
+  color: var(--muted);
 }
 
 .controls {
@@ -49,15 +26,15 @@ header p {
   padding: 8px 16px;
   border: 1px solid #cbd5e1;
   border-radius: 999px;
-  background: #ffffff;
+  background: var(--surface);
   color: #334155;
   font-size: 0.95rem;
   cursor: pointer;
 }
 
 .genre-btn.active {
-  border-color: #2563eb;
-  background: #2563eb;
+  border-color: var(--accent);
+  background: var(--accent);
   color: #ffffff;
   font-weight: 600;
 }
@@ -66,7 +43,7 @@ header p {
   padding: 12px 26px;
   border: none;
   border-radius: 10px;
-  background: #2563eb;
+  background: var(--accent);
   color: #ffffff;
   font-size: 1rem;
   font-weight: 600;
@@ -81,7 +58,7 @@ header p {
 .status {
   text-align: center;
   margin: 0 0 18px;
-  color: #64748b;
+  color: var(--muted);
   font-size: 0.9rem;
 }
 
@@ -93,10 +70,10 @@ header p {
 }
 
 .pick-card {
-  border: 2px solid #e2e8f0;
+  border: 2px solid var(--line);
   border-radius: 12px;
   overflow: hidden;
-  background: #ffffff;
+  background: var(--surface);
   cursor: pointer;
   transition: border-color 0.15s, transform 0.15s;
 }
@@ -107,7 +84,7 @@ header p {
 }
 
 .pick-card.selected {
-  border-color: #2563eb;
+  border-color: var(--accent);
 }
 
 .pick-card img,
@@ -139,7 +116,7 @@ header p {
 .body p {
   margin: 0;
   font-size: 0.875rem;
-  color: #64748b;
+  color: var(--muted);
 }
 
 .story-box {
@@ -147,7 +124,7 @@ header p {
   padding: 18px 20px;
   border: 1px solid #cbd5e1;
   border-radius: 12px;
-  background: #ffffff;
+  background: var(--surface);
 }
 
 .story-box h2 {
@@ -157,7 +134,7 @@ header p {
 
 .story-meta {
   margin: 0 0 10px;
-  color: #64748b;
+  color: var(--muted);
   font-size: 0.9rem;
 }
 
