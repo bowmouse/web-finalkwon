@@ -1,0 +1,134 @@
+/* style.css : 이 플러스원 페이지만의 모양(../../common.css 다음에 읽혀 덮어씀).
+   공용 파일(common.css)과 다른 폴더의 파일은 고치지 않습니다. */
+
+.search-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.search-bar input {
+  flex: 1;
+  min-width: 220px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.search-bar select,
+.search-bar button {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+/* 결과 칸 */
+.result {
+  padding: 16px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.book-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.book-card {
+  display: flex;
+  gap: 16px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.book-cover {
+  width: 80px;
+  flex-shrink: 0;
+}
+
+.book-cover img {
+  width: 100%;
+  border-radius: 6px;
+  display: block;
+}
+
+.no-img {
+  width: 80px;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: #888;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.book-info {
+  flex: 1;
+}
+
+.book-info h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+
+.book-info .meta {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: #666;
+}
+
+.lib-btn {
+  padding: 6px 12px;
+  font-size: 13px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.lib-btn:hover {
+  background: #eef2ff;
+}
+
+.no-isbn {
+  font-size: 12px;
+  color: #999;
+}
+
+
+
+.lib-status {
+  margin: 4px 0;
+  color: #666;
+}
+
+.lib-list {
+  margin-top: 10px;
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* 도서관 1개 항목 (.lib-item) */
+.lib-1 {
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+/* 도서관 주소 및 전화번호 줄바꿈 */
+.lib-1 span {
+  display: block;
+  font-size: 12px;
+  color: #666;
+}

@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>PLUS ONE | ANIMOTION</title>
+
+  <!-- 기존 공용 CSS -->
+  <link rel="stylesheet" href="../../common.css">
+
+  <!-- 플러스원 전용 CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- 공용 헤더 -->
+  <header id="site-header"></header>
+
+  <main class="plusone">
+
+
+    <!-- 페이지 소개 -->
+    <section class="intro">
+      <p>오늘의 기분에 어울리는 애니메이션 한 편을 찾아보세요.</p>
+    </section>
+
+
+    <!-- 키워드 검색 -->
+    <section class="search-section">
+
+      <form id="searchForm" class="search-form">
+
+        <input
+          type="search"
+          id="keyword"
+          placeholder="예) 몽환적인, 힐링, 판타지..."
+          autocomplete="off"
+          aria-label="분위기 및 장르 검색"
+        >
+
+        <button type="submit" id="searchBtn">
+          추천받기
+        </button>
+
+      </form>
+
+      <p class="keyword-guide">
+        어떤 분위기의 영화를 보고 싶나요?
+      </p>
+
+      <!-- 키워드 버튼 -->
+      <div class="keyword-list" id="keywordList">
+
+        <button type="button" class="keyword-chip" data-keyword="몽환적인">
+          몽환적인
+        </button>
+
+        <button type="button" class="keyword-chip" data-keyword="힐링">
+          힐링
+        </button>
+
+        <button type="button" class="keyword-chip" data-keyword="판타지">
+          판타지
+        </button>
+
+        <button type="button" class="keyword-chip" data-keyword="로맨스">
+          로맨스
+        </button>
+
+        <button type="button" class="keyword-chip" data-keyword="모험">
+          모험
+        </button>
+
+        <button type="button" class="keyword-chip" data-keyword="슬픈">
+          슬픈
+        </button>
+
+        <button type="button" class="keyword-chip" data-keyword="따뜻한">
+          따뜻한
+        </button>
+
+        <button type="button" class="keyword-chip" data-keyword="신비로운">
+          신비로운
+        </button>
+
+        <button type="button" class="keyword-chip" data-keyword="코미디">
+          코미디
+        </button>
+
+        <button type="button" class="keyword-chip" data-keyword="성장">
+          성장
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- 검색 결과 -->
+    <section class="result-section">
+
+      <div class="result-heading">
+        <h2 id="resultTitle">추천 애니메이션</h2>
+        <p id="resultCount">키워드를 선택해 보세요.</p>
+      </div>
+
+      <div id="movieResults" class="movie-grid"></div>
+
+    </section>
+
+
+    <!-- 찜한 영화 -->
+    <section class="liked-section">
+
+      <h2>MY FAVORITE ♡</h2>
+      <p>마음에 드는 영화를 모아보세요.</p>
+
+      <div id="likedResults" class="movie-grid"></div>
+
+    </section>
+
+  </main>
+
+
+  <!-- 영화 상세 정보 -->
+  <dialog id="movieDialog" class="movie-dialog">
+
+    <button type="button" id="closeDialog" class="close-dialog"
+      aria-label="닫기">×</button>
+
+    <div id="dialogContent"></div>
+
+  </dialog>
+
+  <!-- 공용 푸터 -->
+  <footer id="site-footer"></footer>
+
+
+  <!-- 스크립트는 순서대로 불러오기 -->
+  <script src="../../config.js"></script>
+  <script src="keys.js"></script>
+  <script src="../../common.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>

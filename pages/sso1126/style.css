@@ -1,0 +1,336 @@
+
+/* =========================
+   PLUS ONE 기본 설정
+========================= */
+
+.plusone {
+  width: min(1100px, 92%);
+  margin: 45px auto 80px;
+  color: #292929;
+}
+
+/* =========================
+   소개 영역
+========================= */
+
+.intro {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.intro-label {
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: #888;
+  font-weight: bold;
+}
+
+.intro h1 {
+  font-size: clamp(36px, 6vw, 55px);
+  letter-spacing: 3px;
+  margin: 10px 0;
+  font-weight: 800;
+}
+
+.intro h1 span {
+  color: #f06a86;
+}
+
+.intro > p:last-child {
+  color: #777;
+  font-size: 14px;
+}
+
+/* =========================
+   검색창
+========================= */
+
+.search-section {
+  max-width: 760px;
+  margin: 0 auto 65px;
+  text-align: center;
+}
+
+.search-form {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.search-form input {
+  flex: 1;
+  min-width: 0;
+  height: 52px;
+  padding: 0 18px;
+  border: 1px solid #bdbdbd;
+  border-radius: 5px;
+  font-size: 15px;
+  outline: none;
+}
+
+.search-form input:focus {
+  border-color: #f06a86;
+}
+
+.search-form button {
+  min-width: 105px;
+  padding: 0 18px;
+  border: 1px solid #292929;
+  background: #292929;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.search-form button:hover {
+  background: #f06a86;
+  border-color: #f06a86;
+}
+
+.keyword-guide {
+  text-align: left;
+  font-size: 13px;
+  color: #777;
+  margin: 20px 0 12px;
+}
+
+/* =========================
+   키워드 버튼
+========================= */
+
+.keyword-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 13px 18px;
+}
+
+.keyword-chip {
+  min-width: 65px;
+  padding: 9px 17px;
+  border: 1px solid #c9c9c9;
+  border-radius: 30px;
+  background: white;
+  color: #444;
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+.keyword-chip:hover,
+.keyword-chip.active {
+  background: #292929;
+  border-color: #292929;
+  color: white;
+}
+
+/* =========================
+   영화 결과 영역
+========================= */
+
+.result-section,
+.liked-section {
+  margin-top: 65px;
+}
+
+.result-heading {
+  margin-bottom: 22px;
+}
+
+.result-heading h2,
+.liked-section h2 {
+  font-size: 23px;
+  margin-bottom: 7px;
+}
+
+.result-heading p,
+.liked-section > p {
+  font-size: 13px;
+  color: #888;
+}
+
+/* =========================
+   영화 카드
+========================= */
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px 20px;
+}
+
+.movie-card {
+  min-width: 0;
+  border: 1px solid #dedede;
+  border-radius: 9px;
+  padding: 12px;
+  background: white;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.movie-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 7px 20px rgba(0, 0, 0, 0.08);
+}
+
+.poster-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #eee;
+  aspect-ratio: 2 / 3;
+}
+
+.poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.no-poster {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #888;
+  font-size: 13px;
+}
+
+/* 하트 버튼 */
+
+.like-btn {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #555;
+  font-size: 21px;
+  cursor: pointer;
+}
+
+.like-btn.active {
+  color: #f06a86;
+}
+
+/* 카드 정보 */
+
+.movie-info {
+  padding-top: 12px;
+}
+
+.movie-title {
+  font-size: 15px;
+  font-weight: bold;
+  margin-bottom: 7px;
+  line-height: 1.4;
+  min-height: 42px;
+}
+
+.movie-meta {
+  color: #888;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.detail-btn {
+  width: 100%;
+  padding: 9px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: white;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.detail-btn:hover {
+  background: #292929;
+  color: white;
+}
+
+/* 찜 영역 */
+.liked-section {
+  padding-top: 35px;
+  border-top: 1px solid #ddd;
+}
+
+
+/* 상세 정보 모달 */
+.movie-dialog {
+  width: min(500px, 90%);
+  max-height: 85vh;
+  overflow-y: auto;
+  border: none;
+  border-radius: 12px;
+  padding: 30px;
+  margin: auto;
+}
+
+.movie-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.close-dialog {
+  display: block;
+  margin-left: auto;
+  border: none;
+  background: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.dialog-poster {
+  display: block;
+  width: min(190px, 70%);
+  margin: 0 auto 20px;
+  border-radius: 7px;
+}
+
+.dialog-title {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.dialog-overview {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #555;
+}
+
+
+/* 반응형 */
+@media (max-width: 800px) {
+  .movie-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px 12px;
+  }
+}
+
+@media (max-width: 550px) {
+  .movie-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 10px;
+  }
+
+  .plusone {
+    margin-top: 30px;
+  }
+
+  .search-form button {
+    min-width: 85px;
+    padding: 0 10px;
+  }
+
+  .movie-card {
+    padding: 8px;
+  }
+
+  .movie-title {
+    font-size: 13px;
+  }
+}
