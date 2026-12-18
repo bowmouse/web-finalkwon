@@ -7,51 +7,58 @@
   <link rel="stylesheet" href="common.css">
 </head>
 <body>
+  <!-- 공용 헤더: common.js가 채웁니다 -->
   <header id="site-header"></header>
 
   <main>
     <h1>고지</h1>
+    <!-- TODO 고지: 네 항목을 채웁니다. 제목은 그대로 두고 각 제목 아래에 <p>나 <ul>로 씁니다 -->
 
     <section>
       <h2>출처와 라이선스</h2>
-      <p>영화 정보, 박스오피스, 추가 기능을 위해 아래 API를 사용했습니다. 원본 데이터 권리는 각 제공처에 있습니다.</p>
+      <p>본 사이트는 영화 정보와 박스오피스 자료를 제공하기 위해 외부 API를 활용하고 있습니다.</p>
       <ul>
-        <li>TMDB (https://www.themoviedb.org) - This product uses the TMDB API but is not endorsed or certified by TMDB. 포스터와 스틸은 image.tmdb.org에서 불러옵니다.</li>
-        <li>KOBIS 영화관입장권 통합전산망 (https://www.kobis.or.kr) - 일별 박스오피스 데이터를 사용합니다.</li>
-        <li>내 플러스원 API: [API 이름], [제공기관], [라이선스], [이미지 주소]</li>
-        <li>동료 페이지 API: [API 이름], [제공기관], [라이선스], [이미지 주소]</li>
+        <li>TMDB(The Movie Database): 영화 제목, 개봉일, 평점, 줄거리 등의 정보를 제공받습니다. <a href="https://www.themoviedb.org" target="_blank" rel="noopener noreferrer">TMDB 공식 사이트</a></li>
+        <li>TMDB 이미지 서버: 영화 포스터 이미지를 TMDB의 이미지 주소(image.tmdb.org)에서 불러옵니다.</li>
+        <li>TMDB 고지: This product uses the TMDB API but is not endorsed or certified by TMDB.</li>
+        <li>KOBIS(영화진흥위원회 영화관입장권 통합전산망): 국내 일일 박스오피스 순위와 관객 수 등의 정보를 제공합니다. <a href="https://www.kobis.or.kr" target="_blank" rel="noopener noreferrer">KOBIS 공식 사이트</a></li>
+        <li>플러스원 API: [사용한 API 이름 및 제공기관 입력]. 이용 조건과 라이선스는 해당 API의 안내를 따릅니다.</li>
+        <li>동료 페이지 API: [동료 페이지 이름 및 제공기관 입력]. 각 API의 이용 조건과 라이선스를 따릅니다.</li>
       </ul>
+      <p>영화 정보와 이미지는 각 API 제공기관의 자료를 활용하며, 해당 자료의 권리는 원래 제공기관 및 권리자에게 있습니다.</p>
     </section>
 
     <section>
       <h2>키 관리 방법</h2>
       <ul>
-        <li>클라이언트에서 바로 호출해서 keys.js에 키를 두고 저장소에 올립니다. 배포 환경에서는 누구나 볼 수 있으며 플러스원 키도 해당 폴더의 keys.js에 있습니다.</li>
-        <li>결제 키, 비밀번호, 토큰은 쓰지 않고 무료 교육용 키만 사용합니다. 학기 후 재발급합니다.</li>
-        <li>운영 서비스로 갈 때는 백엔드나 서버리스 함수 뒤에서 요청하도록 바꿉니다.</li>
+        <li>API 키는 keys.js 파일에 작성하며 GitHub 저장소에 함께 업로드됩니다. 따라서 배포된 사이트에서도 브라우저 개발자 도구를 통해 확인할 수 있습니다. 플러스원 페이지의 API 키는 해당 폴더의 keys.js에 별도로 저장합니다.</li>
+        <li>공개되는 구조이므로 무료 교육용 API 키만 사용합니다. 결제 정보가 연결된 키나 비밀번호, 개인 토큰은 저장하지 않습니다. 학기가 끝난 후에는 키 재발급을 권장합니다.</li>
+        <li>실제 서비스에서는 API 키를 브라우저에 직접 노출하지 않고, 서버나 서버리스 함수를 통해 안전하게 관리해야 합니다.</li>
       </ul>
     </section>
 
     <section>
       <h2>입력값의 행방</h2>
       <ul>
-        <li>검색어는 TMDB 요청에만 쓰이고 별도 DB나 로그에 남지 않습니다.</li>
-        <li>박스오피스는 기준일만 KOBIS 요청에 들어갑니다.</li>
-        <li>플러스원 입력값은 [내 플러스원 API 주소]로 전송됩니다.</li>
-        <li>동료 페이지 입력값은 해당 페이지 API로 전달됩니다.</li>
+        <li>영화 검색어는 TMDB API 요청 주소에 포함되어 TMDB 서버로 전송됩니다. 검색어 자체를 이 사이트의 별도 데이터베이스에 저장하지 않습니다.</li>
+        <li>박스오피스 조회 시에는 프로그램이 자동으로 계산한 어제 날짜를 KOBIS API로 전송하여 일일 순위 정보를 가져옵니다.</li>
+        <li>플러스원 페이지에서 입력한 값은 [사용한 API 이름]으로 전송되어 관련 정보를 조회하는 데 사용됩니다.</li>
+        <li>동료 페이지에서 입력한 값은 해당 페이지에서 사용하는 API 제공기관으로 전송됩니다.</li>
       </ul>
     </section>
 
     <section>
       <h2>저장값 지우는 법</h2>
       <ul>
-        <li>찜 목록은 브라우저 localStorage의 final-liked에 저장되고 화면의 찜 모두 지우기로 비웁니다.</li>
-        <li>다른 데이터는 브라우저 설정이나 개발자 도구에서 지웁니다.</li>
-        <li>동료 페이지 저장 항목은 해당 페이지 안내를 따르거나 미사용으로 둡니다.</li>
+        <li>찜한 영화 목록은 사용 중인 브라우저의 localStorage에 final-liked라는 이름으로 저장됩니다.</li>
+        <li>찜 목록은 보드 페이지의 '찜 모두 지우기' 버튼을 누르면 한 번에 삭제할 수 있습니다.</li>
+        <li>브라우저의 사이트 데이터 및 로컬 저장소를 삭제하면 해당 브라우저에 저장된 찜 목록도 함께 삭제됩니다.</li>
+        <li>플러스원 및 동료 페이지에서 별도로 저장하는 값이 있다면 각 페이지의 README에 안내된 방법에 따라 삭제할 수 있습니다.</li>
       </ul>
     </section>
   </main>
 
+  <!-- 공용 푸터: common.js가 채웁니다 -->
   <footer id="site-footer"></footer>
 
   <script src="config.js"></script>
