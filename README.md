@@ -1,7 +1,7 @@
 # 사이트 이름
 <!-- TODO README: 맨 위 제목(사이트 이름), 아래 목록과 표를 내 사이트에 맞게 채우기 -->
-- 한 줄 소개 : (무엇을, 누구에게)
-- 만든 사람 : 이름(GitHub 아이디)
+- 한 줄 소개 : 추천영화를 영화고르기 어려워하는 사람들에게
+- 만든 사람 : 권준우 (junwoo7420)
 - 사이트 주소 : https://내아이디.github.io/web-final/
 - 저장소 주소 : https://github.com/내아이디/web-final
 - Velog 글 : https://velog.io/@내아이디/...
