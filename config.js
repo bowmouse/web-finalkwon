@@ -7,7 +7,7 @@ const CONFIG = {
   PAGES: [{id: "jabcho7" , name: "근처 영화관 조회"},
           {id: "iyun31013" , name: "BOX:Best"},
           {id: "kimkisongasd-droid" , name: "애니북 아카이브"} ,
-          {id: "sso1126" , name: "BOX:Best"} ,
+          {id: "sso1126" , name: "ChromaCel"} ,
           {id: "iyun31013" , name: "BOX:Best"}                          // PR로 받아 Merge한 동료 페이지(받은 뒤 내가 한 줄씩 더함)
     // { id: "kim123", name: "원작 소설 찾기" },
   ]
