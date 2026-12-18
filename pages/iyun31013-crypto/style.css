@@ -1,0 +1,144 @@
+
+/* ===== 영화 수상작 검색 페이지 정렬 및 디자인 ===== */
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 25px 20px 50px;
+}
+
+.page-heading {
+    text-align: center;
+    margin: 45px 0 28px;
+}
+
+.page-heading h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #202833;
+    margin-bottom: 14px;
+}
+
+.page-heading p {
+    font-size: 1rem;
+    color: #737d89;
+    line-height: 1.7;
+}
+
+.search-area {
+    max-width: 650px;
+    margin: 30px auto;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.search-area input {
+    flex: 1;
+    height: 48px;
+    padding: 0 16px;
+    border: 1px solid #d9dee5;
+    border-radius: 8px;
+    background: #fff;
+    color: #28313d;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.search-area input:focus {
+    outline: none;
+    border-color: #4d8892;
+    box-shadow: 0 0 0 3px rgba(77, 136, 146, 0.12);
+}
+
+.search-area button {
+    min-width: 85px;
+    height: 48px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 8px;
+    background: #4d8892;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.search-area button:hover {
+    background: #3d737c;
+}
+
+.result-count {
+    text-align: center;
+    margin: 25px 0 18px;
+    color: #737d89;
+}
+
+.movie-grid {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.movie-card {
+    text-align: left;
+    border: 1px solid #e3e6ea;
+    border-radius: 12px;
+    background: #fff;
+    padding: 16px;
+}
+
+.award-section {
+    max-width: 900px;
+    margin: 35px auto;
+    text-align: center;
+}
+
+.award-title {
+    text-align: center;
+    color: #28313d;
+    margin-bottom: 20px;
+}
+
+.award-card {
+    text-align: left;
+    padding: 20px;
+    margin-bottom: 14px;
+    border: 1px solid #e3e6ea;
+    border-left: 4px solid #d5ad43;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.message {
+    text-align: center;
+    padding: 30px 15px;
+    color: #737d89;
+    background: #fff;
+    border: 1px solid #e3e6ea;
+    border-radius: 10px;
+}
+
+@media (max-width: 650px) {
+    main {
+        padding: 15px;
+    }
+
+    .page-heading {
+        margin-top: 30px;
+    }
+
+    .page-heading h1 {
+        font-size: 1.6rem;
+    }
+
+    .movie-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .search-area {
+        gap: 7px;
+    }
+}
