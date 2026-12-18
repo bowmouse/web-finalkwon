@@ -16,40 +16,40 @@
 
     <section>
       <h2>출처와 라이선스</h2>
-      <p>이 페이지는 영화·박스오피스 및 추가 기능 연동을 위해 아래 외부 소스를 참조합니다. 원본 데이터의 저작권과 권리는 각 제공처에 있습니다.</p>
+      <p>영화 정보, 박스오피스, 추가 기능을 만들기 위해 아래 API들을 사용했습니다. 데이터 저작권은 각 제공처에 있습니다.</p>
       <ul>
-        <li>TMDB (<a href="https://www.themoviedb.org" target="_blank" rel="noopener noreferrer">https://www.themoviedb.org</a>) — "This product uses the TMDB API but is not endorsed or certified by TMDB." / 포스터·스틸은 TMDB 이미지 경로(<code>image.tmdb.org</code>)로 불러옵니다.</li>
-        <li>KOBIS 영화관입장권 통합전산망 (<a href="https://www.kobis.or.kr" target="_blank" rel="noopener noreferrer">https://www.kobis.or.kr</a>) — 일별 박스오피스 집계 데이터 제공(제공처 오픈 API 정책 준수).</li>
-        <li>내 플러스원 API: [API 이름] · [제공기관] · [라이선스/이용조건] / 표지·사진 경로: [이미지 주소]</li>
-        <li>동료 페이지 API(PR 반영): [API 이름] · [제공기관] · [라이선스/이용조건] / 사진·표지 경로: [이미지 주소]</li>
+        <li>TMDB (<a href="https://www.themoviedb.org" target="_blank" rel="noopener noreferrer">https://www.themoviedb.org</a>) — "This product uses the TMDB API but is not endorsed or certified by TMDB." / 포스터랑 스틸컷은 <code>image.tmdb.org</code>에서 불러옵니다.</li>
+        <li>KOBIS 영화관입장권 통합전산망 (<a href="https://www.kobis.or.kr" target="_blank" rel="noopener noreferrer">https://www.kobis.or.kr</a>) — 일별 박스오피스 데이터를 가져와 씁니다.</li>
+        <li>내 플러스원 API: [API 이름] / [제공기관] / [이용조건] / 이미지: [이미지 주소]</li>
+        <li>동료 페이지 API(PR 반영): [API 이름] / [제공기관] / [이용조건] / 이미지: [이미지 주소]</li>
       </ul>
     </section>
 
     <section>
       <h2>키 관리 방법</h2>
       <ul>
-        <li>클라이언트에서 바로 호출하는 구조라 키는 <code>keys.js</code>에 두고 저장소에 함께 올립니다. 배포 환경에서는 누구나 볼 수 있으며, 플러스원 쪽 키는 해당 폴더의 <code>keys.js</code>에 있습니다.</li>
-        <li>과금 연동 키, 계정 비밀번호, 토큰은 넣지 않고 무료 교육용 키만 씁니다. 학기 종료 후에는 재발급하는 편이 안전합니다.</li>
-        <li>운영 서비스로 갈 때는 브라우저에 키를 넘기지 말고 백엔드나 서버리스 함수 뒤에서 요청하도록 바꿉니다.</li>
+        <li>프론트에서 바로 API를 부르는 구조라 키는 <code>keys.js</code>에 넣고 저장소에 같이 올렸습니다. 배포하면 누구나 볼 수 있고, 플러스원 키는 해당 폴더의 <code>keys.js</code>에 들어 있습니다.</li>
+        <li>결제 걸린 키나 비밀번호 같은 건 빼고 무료 교육용 키만 썼습니다. 학기 끝나면 키는 다시 발급받을 예정입니다.</li>
+        <li>나중에 실제 서비스로 옮긴다면 브라우저에 키를 두지 않고 백엔드나 서버리스 함수로 빼서 숨기는 게 맞습니다.</li>
       </ul>
     </section>
 
     <section>
       <h2>입력값의 행방</h2>
       <ul>
-        <li>검색어: TMDB 쿼리에 실려 TMDB로만 전달되며, 사이트 쪽 DB나 별도 로그에는 남기지 않습니다.</li>
-        <li>박스오피스: 기준일(어제 날짜)만 KOBIS 요청에 포함됩니다.</li>
-        <li>플러스원 입력값([예: 장르, 키워드]): [내 플러스원 API 주소]로 전송됩니다.</li>
-        <li>동료 페이지 입력값([예: 지역, 음식명]): PR로 받은 페이지가 쓰는 API로 전달됩니다.</li>
+        <li>검색어: TMDB 검색 요청에만 쓰고, 따로 DB나 로그에 남기지 않습니다.</li>
+        <li>박스오피스: 어제 날짜(기준일)만 KOBIS 요청에 들어갑니다.</li>
+        <li>플러스원 입력값([예: 장르, 키워드]): [내 플러스원 API 주소]로만 보냅니다.</li>
+        <li>동료 페이지 입력값([예: 지역, 음식명]): PR로 합친 페이지에서 쓰는 API로 넘어갑니다.</li>
       </ul>
     </section>
 
     <section>
       <h2>저장값 지우는 법</h2>
       <ul>
-        <li>찜 목록은 브라우저 <code>localStorage</code>의 <code>final-liked</code> 키에 머물며, 화면의 <strong>찜 모두 지우기</strong>로 비울 수 있습니다.</li>
-        <li>다른 로컬 데이터는 브라우저 설정에서 사이트 데이터를 지우거나 개발자 도구에서 삭제하면 됩니다.</li>
-        <li>동료 페이지 저장 항목은 해당 페이지 <code>README</code>에 적힌 키·절차대로 지웁니다(별도 저장이 없으면 미사용으로 표시).</li>
+        <li>찜 목록은 브라우저 <code>localStorage</code>의 <code>final-liked</code> 키에 저장됩니다. 화면에 있는 <strong>찜 모두 지우기</strong>를 누르면 한 번에 비울 수 있습니다.</li>
+        <li>다른 데이터는 브라우저 설정에서 사이트 데이터를 지우거나 개발자 도구에서 삭제하면 됩니다.</li>
+        <li>동료 페이지 저장 항목은 해당 페이지 <code>README</code>에 적힌 방법대로 지우면 됩니다(따로 저장하는 게 없으면 미사용).</li>
       </ul>
     </section>
   </main>
